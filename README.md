@@ -42,6 +42,10 @@ Mati needs Chrome's built-in AI with image input. At start the page checks for i
 | גאומטריה | מנסרות ופירמידות (lateral faces, edges, vertices, bases; true / false with counterexamples) | מנסרה מחומשת | number / true-false |
 | | שטח והיקף של מלבן (and backwards: find a side) | 12 × 7 | number |
 
+### Guided problems (pages of their own, linked from the home page)
+
+- **find-whole.html: מוצאים את הכמות לפי חלק ממנה** (workbook נושא 9, question 4: the library stock-take, answer 313). Mati leads, the pupil calculates: what is being asked (multiple choice), then one book type at a time with a bar diagram the pupil fills in, each type with less help than the one before (denominator → whole; whole alone; part of several pieces → one piece → whole; the same alone), the sum, the rule (divide by the numerator, multiply by the denominator, check), and a test: a new problem with new numbers (library or toy shop), answered without help and checked per answer, with stars.
+
 Each subject has two tabs:
 - **לומדים**: Mati explains the rule step by step on a board, with animated pictures (area model, groups, column arithmetic, number line, order-of-operations ladder, 3D prisms and pyramids, rectangles with unit squares), then works through a new example.
 - **מתרגלים**: new exercises every time, getting harder after every 3 correct answers (3 levels). Hint, full worked solution, another exercise.
@@ -61,8 +65,11 @@ Chrome flags for photo reading: `chrome://flags/#prompt-api-for-gemini-nano`, `c
 
 ```
 index.html
+find-whole.html  guided problem page
 css/app.css     look, robot moods and animations
 js/app.js       screens, lesson, practice, photo flow, grading
+js/page.js      shared by every page: header switches, stars, the AI gate
+js/whole.js     the guided page find-whole.html
 js/topics.js    fraction subjects + the full subject list and groups
 js/topics-more.js  review-sheet subjects: add/subtract, divide, order, operations, big numbers, estimation, solids, rectangle
 js/gen.js       shared generator helpers

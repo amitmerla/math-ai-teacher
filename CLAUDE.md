@@ -12,6 +12,7 @@ Read README.md first. Fractions for 6th grade (Hebrew), led by the robot Mati. S
 - Full spelling under the niqqud means no kubutz: דּוּגְמָה, not דֻּגְמָה. After a prefix with sheva, בג"ד כפ"ת letters lose the dagesh (לְפִירָמִידָה).
 - Every exercise generator gives the full worked steps, a hint and known wrong answers ("traps"). Every step with "=" must be exact: the check in the browser console that runs all generators and verifies each step with js/check.js should stay clean after changes.
 - Subjects come from the pupil's class worksheets; the November review sheet added the subjects in js/topics-more.js.
+- Guided problems are separate pages (find-whole.html → js/whole.js) that share js/page.js (header + AI gate) with index.html. In a guided page Mati never does the arithmetic: each step is a question the pupil answers, help shrinks from step to step, and it ends with a test on new numbers.
 - The look is "WOW": dark glass, gradients, a robot with moods (talk, happy, oops, think, scan, point, wave), confetti.
 
 ## Not verified yet
