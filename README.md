@@ -1,6 +1,6 @@
-# מתי · Mati, the math teacher 🤖
+# מתי · Mati, the math and science teacher 🤖
 
-A page for 6th graders learning fractions, led by **Mati**, an animated robot. All text and speech are in Hebrew, with niqqud.
+A site for 6th graders, led by **Mati**, an animated robot. After entering their name, the pupil picks a subject: **מתמטיקה** (index.html) or **מדעים** (science.html). All text and speech are in Hebrew, with niqqud.
 It is plain **HTML + CSS + JavaScript (ES modules)**: no server code, no build, no API keys.
 
 ## Open it
@@ -20,7 +20,23 @@ Mati needs Chrome's built-in AI with image input. At start the page checks for i
 - **Needs download**: a button downloads the model once (a few minutes), then the app opens.
 - **Not possible**: Mati explains that a stronger laptop (16GB RAM, or a GPU with more than 4GB) with the latest Chrome and 22GB free disk space is needed, and the app does not start.
 
-## Subjects (from the class worksheets)
+## Science: אנרגיה וחשמל (science.html)
+
+From the class sheets "דף הכנה למבחן במדעים – חשמל ואנרגיה" and "חזרה למבחן כיתה ו" (exam 14.12; the home page counts down to it).
+
+| Topic | What it covers |
+|---|---|
+| סוגי אנרגיה | the 7 types, source vs type, renewable vs non-renewable, why energy matters |
+| מעברים והמרות | flow diagrams, transfer vs conversion, wanted / unwanted energy, conservation of energy |
+| חשמל בטבע | lightning, static electricity, electric eel, nerves, why lightning can't power homes |
+| מחולל ומגנטיות | compass experiment, electromagnetic induction, generator parts, when current is made |
+| תחנות חשמל | coal-steam (boiler, turbine, condenser, chimney, why by the sea), gas / oil, hydro, wind, pros and cons |
+| תא סולארי | light → electricity directly, no turbine, pros and cons |
+| חיסכון בחשמל | saving habits, energy label A–G, why save |
+
+Each topic has a lesson (slides with animated pictures: energy cards, flow diagrams, station chains, a generator with a spinning magnet, a compass experiment, a wind turbine, the energy label, a comparison table) and endless practice in 7 kinds: multiple choice, true / false, sort into two groups, match pairs, fill a flow diagram, transfer-or-conversion, and **written answers**. A written answer (typed, or spoken with the 🎤 button, Hebrew speech recognition) is checked against the key points of the teacher's answer key: by keywords, and by Chrome's built-in AI, which only says which key points the answer covers; the feedback text is the app's own. **מבחן מסכם**: 12 questions from every topic, a grade, and the topics to review.
+
+## Math subjects (from the class worksheets)
 
 15 subjects in three groups on the home page.
 
@@ -64,12 +80,16 @@ Chrome flags for photo reading: `chrome://flags/#prompt-api-for-gemini-nano`, `c
 ## Files
 
 ```
-index.html
+index.html       subject choice + math
 find-whole.html  guided problem page
+science.html     science
 css/app.css     look, robot moods and animations
 js/app.js       screens, lesson, practice, photo flow, grading
 js/page.js      shared by every page: header switches, stars, the AI gate
 js/whole.js     the guided page find-whole.html
+js/science.js   the science page: lessons, practice, question kinds, exam
+js/sci-data.js  science content: energy types, flows, stations, lessons, question makers
+js/sci-viz.js   science pictures
 js/topics.js    fraction subjects + the full subject list and groups
 js/topics-more.js  review-sheet subjects: add/subtract, divide, order, operations, big numbers, estimation, solids, rectangle
 js/gen.js       shared generator helpers

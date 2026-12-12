@@ -21,7 +21,7 @@
     <header class="top">
         <button class="brand" id="go-home" type="button">
             <span class="brand-logo">🤖</span>
-            <span class="brand-text"><b class="grad-text">מַתִּי</b><small>מָתֵמָטִיקָה · כִּיתָּה ו׳</small></span>
+            <span class="brand-text"><b class="grad-text">מַתִּי</b><small>מָתֵמָטִיקָה וּמַדָּעִים · כִּיתָּה ו׳</small></span>
         </button>
         <div class="top-side" id="top-side" hidden>
             <div class="stat" id="stat-stars" title="כּוֹכָבִים"><span>⭐</span><b>0</b></div>
@@ -44,6 +44,27 @@
             </div>
         </section>
 
+        <section id="choose" hidden>
+            <div class="choose-mati" id="choose-mati"></div>
+            <h1 class="choose-title"><span class="grad-text">מָה לוֹמְדִים</span> הַיּוֹם?</h1>
+            <div class="subjects">
+                <button class="subject math" id="pick-math" type="button">
+                    <span class="sj-float" aria-hidden="true"><i>½</i><i>×</i><i>7</i><i>÷</i><i>¾</i></span>
+                    <span class="sj-icon">🔢</span>
+                    <b>מָתֵמָטִיקָה</b>
+                    <small>שְׁבָרִים, חֶשְׁבּוֹן וְגֵאוֹמֶטְרִיָּה</small>
+                    <span class="sj-go">בּוֹאוּ! ←</span>
+                </button>
+                <a class="subject sci" href="science.html">
+                    <span class="sj-float" aria-hidden="true"><i>⚡</i><i>🔋</i><i>☀️</i><i>🧲</i><i>💡</i></span>
+                    <span class="sj-icon">🔬</span>
+                    <b>מַדָּעִים</b>
+                    <small>אֶנֶרְגְּיָה וְחַשְׁמַל</small>
+                    <span class="sj-go">בּוֹאוּ! ←</span>
+                </a>
+            </div>
+        </section>
+
         <section id="home" hidden>
             <div class="hero">
                 <div class="hero-mati" id="home-mati"></div>
@@ -53,6 +74,7 @@
                     <div class="how">
                         <span><i>1</i>לוֹמְדִים</span><span><i>2</i>פּוֹתְרִים</span><span><i>3</i>מְצַלְּמִים</span><span><i>4</i>מְקַבְּלִים הֶעָרוֹת</span>
                     </div>
+                    <button class="btn ghost switch-subject" id="switch-subject" type="button">🔁 לִבְחִירַת מִקְצוֹעַ</button>
                 </div>
             </div>
             <div id="topics"></div>

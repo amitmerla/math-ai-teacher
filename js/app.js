@@ -23,6 +23,7 @@ const AGAIN = ['כִּמְעַט! נַסּוּ שׁוּב.', 'לֹא נוֹרָ�
 function showHome() {
     state.topic = null;
     state.ex = null;
+    $('#choose').hidden = true;
     $('#home').hidden = false;
     $('#topic').hidden = true;
     mati.moveTo($('#home-mati'));
@@ -64,10 +65,39 @@ function greet() {
     mati.say(`שָׁלוֹם ${name}! אֲנִי מַתִּי. בַּחֲרוּ נוֹשֵׂא, וְנִלְמַד יַחַד.`, { feel: 'wave', chestSign: '½' });
 }
 
+/* ================================================================ subject choice */
+
+// After the name, the pupil picks a subject: math stays on this page, science is science.html.
+function showChoose(greeting = true) {
+    $('#choose').hidden = false;
+    $('#home').hidden = true;
+    $('#topic').hidden = true;
+    history.replaceState(null, '', location.pathname);
+    mati.moveTo($('#choose-mati'));
+    if (greeting) {
+        const name = store.get('name');
+        mati.say(`${name ? `שָׁלוֹם ${name}! ` : ''}מָה לוֹמְדִים הַיּוֹם: מָתֵמָטִיקָה אוֹ מַדָּעִים?`, { feel: 'wave', chestSign: '?' });
+    }
+    scrollTo({ top: 0 });
+}
+
+function goMath() {
+    $('#choose').hidden = true;
+    history.replaceState(null, '', '#math');
+    showHome();
+    greet();
+}
+$('#pick-math').addEventListener('click', goMath);
+$('#switch-subject').addEventListener('click', () => { mati.hush(); showChoose(); });
+
 $('#go-home').addEventListener('click', () => {
     if (!started) return;
-    mati.hush(); showHome(); mati.say('בַּחֲרוּ נוֹשֵׂא, וְנַמְשִׁיךְ!', { feel: 'wave', chestSign: '½' }); });
-$('#t-back').addEventListener('click', () => $('#go-home').click());
+    mati.hush();
+    showChoose();
+});
+$('#t-back').addEventListener('click', () => {
+    mati.hush(); showHome(); mati.say('בַּחֲרוּ נוֹשֵׂא, וְנַמְשִׁיךְ!', { feel: 'wave', chestSign: '½' });
+});
 
 /* ================================================================ subject */
 
@@ -492,13 +522,15 @@ let started = false;
 
 function start() {
     started = true;
-    showHome();
-    if (store.get('name')) return greet();
+    // index.html#math (from the math pages) goes straight to math; otherwise pick a subject.
+    const next = () => (location.hash === '#math' ? goMath() : showChoose());
+    if (store.get('name')) return next();
+    showChoose(false);
     const dlg = $('#hello');
     dlg.addEventListener('cancel', e => e.preventDefault());
     $('#hello-form').addEventListener('submit', () => {
         store.set('name', $('#hello-name').value.trim());
-        greet();
+        showChoose();
         confetti();
     });
     dlg.showModal();

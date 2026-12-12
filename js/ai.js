@@ -102,3 +102,69 @@ export async function prepareImage(file) {
     const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .9));
     return { blob, url: URL.createObjectURL(blob) };
 }
+
+/* ---------------------------------------------------------------- science: written answers */
+
+const TEXT_IO = {
+    expectedInputs: [{ type: 'text', languages: ['en'] }],
+    expectedOutputs: [{ type: 'text', languages: ['en'] }],
+};
+
+/**
+ * Ask the built-in AI which key points a pupil's written answer (in Hebrew) covers.
+ * The question and key points are given in English; the AI only answers yes / no per point,
+ * and all the feedback the pupil sees is the app's own Hebrew. Returns [bool] or null.
+ */
+export async function coveredPoints({ question, points, answer }) {
+    if (!LM || ai.status !== 'available') return null;
+    const schema = { type: 'object', properties: { covered: { type: 'array', items: { type: 'boolean' } } }, required: ['covered'] };
+    const prompt = `A 6th grade pupil answered a science question. The answer is in Hebrew and may have spelling mistakes.
+Question: ${question}
+Key points of a full answer:
+${points.map((p, i) => `${i + 1}. ${p}`).join('\n')}
+Pupil's answer: """${answer}"""
+For each key point, in order, say true if the pupil's answer expresses that idea (in any words), otherwise false. Be fair but not generous: a point the pupil did not mention is false.
+Return JSON: {"covered": [true or false for each key point]}`;
+    let session;
+    try {
+        session = await withTimeout(LM.create({ ...TEXT_IO, initialPrompts: [{ role: 'system', content: 'You check children\'s science answers against key points. You answer only with the requested JSON.' }] }), 15000, null);
+        if (!session) return null;
+        const out = await withTimeout(session.prompt(prompt, { responseConstraint: schema }), 20000, null);
+        if (!out) return null;
+        const covered = JSON.parse(out).covered;
+        return Array.isArray(covered) && covered.length === points.length ? covered.map(Boolean) : null;
+    } catch {
+        return null;
+    } finally {
+        session?.destroy?.();
+    }
+}
+
+/* ---------------------------------------------------------------- speaking an answer */
+
+const SR = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
+export const canListen = () => !!SR;
+
+/** Listen in Hebrew. onText gets the text so far; resolves with the final text (or ''). */
+export function listenHebrew(onText) {
+    if (!SR) return { promise: Promise.resolve(''), stop() {} };
+    const rec = new SR();
+    rec.lang = 'he-IL';
+    rec.interimResults = true;
+    rec.continuous = true;
+    let finalText = '';
+    const promise = new Promise(resolve => {
+        rec.onresult = e => {
+            let interim = '';
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+                if (e.results[i].isFinal) finalText += `${e.results[i][0].transcript} `;
+                else interim += e.results[i][0].transcript;
+            }
+            onText?.((finalText + interim).trim());
+        };
+        rec.onerror = () => {};
+        rec.onend = () => resolve(finalText.trim());
+    });
+    rec.start();
+    return { promise, stop: () => rec.stop() };
+}

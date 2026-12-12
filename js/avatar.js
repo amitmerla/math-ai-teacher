@@ -111,11 +111,12 @@ function setMood(mood, ms) {
  * Show text in the bubble and read it out loud. The mouth moves while talking (mood "talk");
  * `feel` is a second, lasting look (happy, oops, think, scan, point, wave), so a happy Mati can also talk.
  */
-async function say(text, { feel = '', chestSign, quiet = false, after = 'idle', bubble } = {}) {
+async function say(text, { feel = '', chestSign, quiet = false, after = 'idle', bubble: shown } = {}) {
     const my = ++sayToken;
     lastSaid = text;
-    // `bubble` is a shorter text for the screen when the spoken text is long (reading a whole problem).
-    bubbleText.innerHTML = rich(bubble ?? text);
+    // `bubble` (here `shown`, so it doesn't hide the bubble element) is a shorter text for the screen
+    // when the spoken text is long, like reading a whole problem.
+    bubbleText.innerHTML = rich(shown ?? text);
     bubble.hidden = false;
     bubble.classList.remove('pop');
     void bubble.offsetWidth;
