@@ -8,6 +8,7 @@ import { mathHTML, rich } from './math.js';
 import { f } from './frac.js';
 import { TOPICS, GROUPS, topicById } from './topics.js';
 import { viz } from './viz.js';
+import { UNITS } from './units-div.js';
 import { mati } from './avatar.js';
 import { ai, readHandwriting, prepareImage } from './ai.js';
 import { startPage, refreshStats } from './page.js';
@@ -30,6 +31,21 @@ function showHome() {
     $('#topics').replaceChildren(...GROUPS.map(g => el('section', { class: 'group' },
         el('h2', { class: 'section-title' }, el('span', { text: g.icon }), ' ', g.title),
         el('div', { class: 'topics' }, TOPICS.filter(t => t.group === g.id).map(topicCard)))),
+        // The "חילוק שלם בשבר" units are pages of their own: learn, practice together, quiz.
+        el('section', { class: 'group' },
+            el('h2', { class: 'section-title' }, el('span', { text: '➗' }), ' ', 'חִילּוּק שָׁלֵם בְּשֶׁבֶר'),
+            el('div', { class: 'topics' }, Object.entries(UNITS).map(([uid, u], i) => {
+                const p = store.topic(`unit-${uid}`);
+                return el('a', { class: 'topic-card unit-card', href: `unit.html?u=${uid}`, style: { '--c': u.color, '--i': i } },
+                    el('span', { class: 'tc-num', text: u.num }),
+                    el('span', { class: 'tc-icon', text: u.icon }),
+                    el('h3', { text: u.title }),
+                    el('p', { html: rich(u.sub) }),
+                    el('div', { class: 'tc-sample', html: mathHTML(u.sample) }),
+                    el('div', { class: 'tc-foot' },
+                        el('span', { class: 'tc-level', text: 'לוֹמְדִים · מְתַרְגְּלִים · בּוֹחַן' }),
+                        el('span', { class: 'tc-ok', text: store.get(`best-${uid}`) != null ? `שִׂיא: ${store.get(`best-${uid}`)}%` : p.tries ? `✓ ${p.ok}` : 'חָדָשׁ!' })));
+            }))),
         // Guided problems are pages of their own.
         el('section', { class: 'group' },
             el('h2', { class: 'section-title' }, el('span', { text: '🧭' }), ' ', 'בְּעָיוֹת מוּדְרָכוֹת'),

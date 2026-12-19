@@ -58,6 +58,17 @@ Each topic has a lesson (slides with animated pictures: energy cards, flow diagr
 | גאומטריה | מנסרות ופירמידות (lateral faces, edges, vertices, bases; true / false with counterexamples) | מנסרה מחומשת | number / true-false |
 | | שטח והיקף של מלבן (and backwards: find a side) | 12 × 7 | number |
 
+### Section "חילוק שלם בשבר" (unit.html?u=div-a | div-b | div-c)
+
+From workbook topics 10 and 11 (pages 117–136). Each topic is a page with three stages:
+**לומדים** (every question type explained on Mati's board, with animated "fraction circles" that count and group the parts), **מתרגלים יחד** (a guided exercise per question type: the pupil answers every step, with hints that get more direct, and the answer shown after 3 misses), and **בוחן** (10 questions, at least one of each type, no help, a grade and the types to practice again).
+
+| Topic | Question types |
+|---|---|
+| 10 · חילוק שלם בשבר (א) | how many parts in N wholes · N : 1/d · word problems, × or ÷ · bigger or smaller without calculating · how many times bigger is the quotient |
+| 11 · חילוק שלם בשבר (ב) | N : a/b in steps · the short way (multiply by the flipped fraction) · how many times smaller (1/4 vs 3/4) · quotient bigger / equal / smaller than the dividend · the missing number · multi-step word problem |
+| 12 · המשך (our own, the workbook pages were not sent) | dividing by a mixed number · × or ÷ · number triples · two-step problem |
+
 ### Guided problems (pages of their own, linked from the home page)
 
 - **find-whole.html: מוצאים את הכמות לפי חלק ממנה** (workbook נושא 9, question 4: the library stock-take, answer 313). Mati leads, the pupil calculates: what is being asked (multiple choice), then one book type at a time with a bar diagram the pupil fills in, each type with less help than the one before (denominator → whole; whole alone; part of several pieces → one piece → whole; the same alone), the sum, the rule (divide by the numerator, multiply by the denominator, check), and a test: a new problem with new numbers (library or toy shop), answered without help and checked per answer, with stars.
@@ -82,11 +93,14 @@ Chrome flags for photo reading: `chrome://flags/#prompt-api-for-gemini-nano`, `c
 ```
 index.html       subject choice + math
 find-whole.html  guided problem page
+unit.html        a teaching unit (learn, practice together, quiz)
 science.html     science
 css/app.css     look, robot moods and animations
 js/app.js       screens, lesson, practice, photo flow, grading
 js/page.js      shared by every page: header switches, stars, the AI gate
 js/whole.js     the guided page find-whole.html
+js/unit.js      the unit page: fraction circles, answer boxes, the three stages
+js/units-div.js the "חילוק שלם בשבר" units: types, lessons, guided and quiz makers
 js/science.js   the science page: lessons, practice, question kinds, exam
 js/sci-data.js  science content: energy types, flows, stations, lessons, question makers
 js/sci-viz.js   science pictures

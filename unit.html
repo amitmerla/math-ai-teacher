@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>מתי · חילוק שלם בשבר</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+    <div class="sky" aria-hidden="true">
+        <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+        <div class="grid-floor"></div>
+        <div id="floaters"></div>
+    </div>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <header class="top">
+        <a class="brand" href="index.html#math">
+            <span class="brand-logo">🤖</span>
+            <span class="brand-text"><b class="grad-text">מַתִּי</b><small>מָתֵמָטִיקָה · כִּיתָּה ו׳</small></span>
+        </a>
+        <div class="top-side" id="top-side" hidden>
+            <div class="stat" id="stat-stars" title="כּוֹכָבִים"><span>⭐</span><b>0</b></div>
+            <div class="stat" id="stat-streak" title="רֶצֶף תְּשׁוּבוֹת נְכוֹנוֹת"><span>🔥</span><b>0</b></div>
+            <button class="chip" id="ai-chip" type="button"><span class="chip-dot"></span><span class="chip-text">בּוֹדֵק...</span></button>
+            <button class="switch" id="sw-niqqud" type="button" aria-pressed="true"><span class="sw-icon">אָ</span><span>נִיקּוּד</span><i class="sw-dot"></i></button>
+            <button class="icon-btn" id="sw-sound" type="button" aria-label="קול">🔊</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="gate">
+            <div class="gate-mati" id="gate-mati"></div>
+            <div class="gate-card">
+                <h1 id="gate-title"></h1>
+                <p id="gate-text"></p>
+                <ul class="gate-list" id="gate-list" hidden></ul>
+                <div class="gate-bar" id="gate-bar" hidden><i></i></div>
+                <div class="gate-actions" id="gate-actions"></div>
+            </div>
+        </section>
+
+        <section id="unit" hidden>
+            <div class="t-head">
+                <a class="btn ghost" href="index.html#math">→ כָּל הַנּוֹשְׂאִים</a>
+                <h2 id="u-title"></h2>
+            </div>
+            <nav class="road" id="road" aria-label="שלבים"></nav>
+            <div class="t-body">
+                <aside class="dock" id="dock"></aside>
+                <div class="stage" id="stage"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toasts" aria-live="polite"></div>
+    <script type="module" src="js/unit.js"></script>
+</body>
+</html>
